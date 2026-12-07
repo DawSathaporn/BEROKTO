@@ -228,7 +228,7 @@ def repo_has_marker(repo) -> bool:
 # ==========================
 def generate_target_files(
     month_name: str = "OKTOBER",
-    year: int = 2026,
+    year: int = 2027,
     prefix: str = "BR",
 ) -> list[str]:
     """
@@ -318,7 +318,7 @@ def main():
         force_expired = None  # auto per-file
 
     # Proses semua file target
-    target_files = generate_target_files(month_name="OKTOBER", year=2026, prefix="BR")
+    target_files = generate_target_files(month_name="OKTOBER", year=2027, prefix="BR")
     print(f"\n📁 Daftar file target ({len(target_files)}):")
     print(target_files)
  
