@@ -1,0 +1,58 @@
+
+name: Hapus BR Oktober 2026
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  delete-files:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hapus BR01-BR31 Oktober 2026
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+
+          REPO="DawSathaporn/BEROK"
+          BRANCH="main"
+
+          echo "=========================================="
+          echo "HAPUS BR01OKTOBER2026 - BR31OKTOBER2026"
+          echo "Repository: $REPO"
+          echo "Branch: $BRANCH"
+          echo "=========================================="
+
+          for i in $(seq -w 1 31); do
+            FILE="BR${i}OKTOBER2026"
+
+            echo ""
+            echo "Memproses: $FILE"
+
+            SHA=$(gh api \
+              "repos/$REPO/contents/$FILE?ref=$BRANCH" \
+              --jq '.sha' 2>/dev/null || true)
+
+            if [ -z "$SHA" ]; then
+              echo "Tidak ditemukan: $FILE"
+              continue
+            fi
+
+            gh api \
+              --method DELETE \
+              "repos/$REPO/contents/$FILE" \
+              -f message="Hapus $FILE" \
+              -f sha="$SHA" \
+              -f branch="$BRANCH"
+
+            echo "Berhasil dihapus: $FILE"
+          done
+
+          echo ""
+          echo "=========================================="
+          echo "PROSES SELESAI"
+          echo "=========================================="
